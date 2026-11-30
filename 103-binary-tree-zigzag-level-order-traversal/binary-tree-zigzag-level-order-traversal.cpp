@@ -12,34 +12,39 @@
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
-        if(!root)
-            return {};
-        queue<TreeNode*> q;
+        vector<vector<int>>res;
+        if(root==NULL)
+            return res;
+        queue<TreeNode*>q;
         q.push(root);
-        bool rytTolft = false;
-        vector<vector<int>> ans;
-        while(!q.empty()) {
-            int n = q.size();
-            vector<int> res;
-            for(int i=0; i<n; i++) {
-                TreeNode* curr = q.front();
+        int lev=0;
+        while(!q.empty()){
+            int n=q.size();
+            vector<int>level(n);
+            int i=0;
+            while(n--){
+                TreeNode*node=q.front();
                 q.pop();
-                res.push_back(curr->val);
+                if(lev%2==1){
+                    level[n]=node->val;
+                }else{
+                    level[i]=node->val;
+                }
 
-                if(curr->left)
-                    q.push(curr->left);
-                if(curr->right)
-                    q.push(curr->right);
+                if(node->left!=NULL){
+                    q.push(node->left);
+                }
+                if(node->right!=NULL){
+                q.push(node->right);
             }
-            if(rytTolft) {
-                reverse(res.begin(), res.end());
-                ans.push_back(res);
-            }
-            else {
-                ans.push_back(res);
-            }
-            rytTolft = !rytTolft;
+            i++;
+        
+
         }
-        return ans;
+        lev++;
+        res.push_back(level);
+    }
+
+    return res;
     }
 };
